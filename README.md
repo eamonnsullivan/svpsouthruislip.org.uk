@@ -62,6 +62,12 @@ python3 -m unittest discover -s tests -v
 
 `tests/legacy_urls.json` records the published URL inventory at migration time. Keep these redirect checks even if content moves again. Always build with `--cleanDestinationDir` to prevent obsolete generated pages from surviving in `public/`.
 
+`scripts/check.sh` runs both commands. A tracked `pre-commit` hook in `.githooks/` runs it before every commit, so CI failures show up locally. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 These checks must pass before any changes can be merged to the main branch for deployment.
 
 ## Infrastructure as code
